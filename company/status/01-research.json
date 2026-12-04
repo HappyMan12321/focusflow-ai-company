@@ -1,0 +1,10 @@
+{
+  "task": "01-research",
+  "status": "complete",
+  "completed_at_utc": "2026-12-04T03:19:20+00:00",
+  "pane": "w1:p2",
+  "tool": "codex",
+  "sha256": {
+    "company/outputs/market-research.md": "255e0b561567ab0821e2ceffb08c6f558d6be84588f355ebcf866791a887bdab"
+  }
+}

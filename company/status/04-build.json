@@ -1,0 +1,11 @@
+{
+  "task": "04-build",
+  "status": "complete",
+  "completed_at_utc": "2026-12-04T03:22:54+00:00",
+  "pane": "w1:p5",
+  "tool": "codex",
+  "sha256": {
+    "company/outputs/product-concept.md": "11e27f10b1c9b14886c10f52021358a8a53d733cef5d98f60653bb9c977bb2bc",
+    "company/outputs/prototype/index.html": "f2939d2e8aa8ad19b12fc4242a6b71477e3a0d69e670fcd68f2194352c24438b"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "task": "02-strategy",
+  "status": "complete",
+  "completed_at_utc": "2026-12-04T03:20:13+00:00",
+  "pane": "w1:p3",
+  "tool": "codex",
+  "sha256": {
+    "company/outputs/product-strategy.md": "4a8167808d9e79b6c906ce3a272c42a4d552df367710f8fe3a40c4167c25926c"
+  }
+}

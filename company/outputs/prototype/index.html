@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>FocusFlow · Pilot concept</title>
+<style>
+  :root { font: 100%/1.55 system-ui, sans-serif; color: #172e2a; background: #f4f5ed; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  header, main, footer { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+  header { padding-block: 1.4rem; font-weight: 750; border-bottom: 1px solid #a6b7a9; }
+  section { margin-block: 3rem; }
+  h1, h2, h3, p { margin-block: 0 0.7em; }
+  h1 { font: 500 clamp(2.6rem, 7vw, 5.3rem)/1.03 Georgia, serif; max-width: 15ch; letter-spacing: -0.045em; }
+  h2 { font: 500 clamp(1.9rem, 4vw, 2.7rem)/1.15 Georgia, serif; }
+  .hero { padding-block: clamp(1rem, 4vw, 3rem); }
+  .hero p, footer p { max-width: 64ch; }
+  .demo { background: #fff; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid #a6b7a9; border-radius: 1.25rem; }
+  .steps, .tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+  .steps { padding-inline-start: 1.5rem; column-gap: 2rem; }
+  fieldset { min-width: 0; margin: 0; border: 1px solid #a6b7a9; border-radius: .65rem; padding: .8rem; }
+  legend, label { font-weight: 650; }
+  .budget { max-width: 16rem; }
+  input[type=number], textarea { display: block; width: 100%; margin-block: .25rem .7rem; }
+  input, textarea, button { font: inherit; color: inherit; }
+  input[type=number], textarea { min-height: 2.75rem; border: 1px solid #667b72; border-radius: .3rem; padding: .45rem; background: #fff; }
+  textarea { min-height: 9rem; }
+  .check { display: flex; align-items: center; min-height: 2.75rem; gap: .55rem; }
+  .check input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: #17483b; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+  .button, button { display: inline-block; border: 1px solid #17483b; border-radius: .45rem; padding: .62rem .95rem; background: #17483b; color: #fff; text-decoration: none; font-weight: 650; cursor: pointer; }
+  .secondary { color: #17483b; background: #fff; }
+  button:disabled { background: #e6e9e5; color: #43574e; border-color: #667b72; cursor: default; }
+  :focus-visible { outline: 3px solid #ad3e16; outline-offset: 3px; }
+  .results { background: #ecf3ed; padding: 1rem; border-radius: .65rem; margin-block: 1rem; }
+  .conflict { color: #832a16; }
+  footer { padding-block: 1.5rem; border-top: 1px solid #a6b7a9; }
+</style>
+</head>
+<body>
+<header>FocusFlow</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <h1 id="headline">Reset your plan when client work changes</h1>
+    <p>FocusFlow is a fictional AI-assisted planning concept for independent freelancers juggling two or more active clients. See how you could turn a short task list and the time you have left into an editable plan for the rest of your work block.</p>
+    <a class="button" href="#walkthrough">See the pilot concept</a>
+  </section>
+
+  <section class="demo" aria-labelledby="walkthrough">
+    <h2 id="walkthrough" tabindex="-1">What a reset could look like</h2>
+    <ol class="steps">
+      <li><strong>Add what changed.</strong> Enter up to six task aliases, their estimates and relevant deadlines, and the minutes left before you need to stop.</li>
+      <li><strong>Review the draft.</strong> See what to do next, what fits and what could wait. Resolve any hard commitment conflicts before approving.</li>
+      <li><strong>Use your plan.</strong> Edit and approve the draft, then copy it into the task list or calendar you already use.</li>
+    </ol>
+    <h3>Interactive sample · A revision after lunch</h3>
+    <p>A revision arrives with 90 workable minutes left. Change the sample values to see what moves. This simulation uses three made-up tasks and runs in this tab. The page stores and sends no task data.</p>
+    <noscript><p>Enable JavaScript to use the sample. With 90 minutes, the revision takes 40 minutes and the promised review takes 35. Tomorrow’s 30-minute draft moves to a later block.</p></noscript>
+    <form id="sample" autocomplete="off" hidden>
+      <div class="budget">
+        <label for="budget">Workable minutes</label>
+        <input id="budget" type="number" min="0" max="1440" required value="90">
+      </div>
+      <p id="deadline-help">Deadlines are minutes from now. Use a negative number for an overdue task, or leave the deadline blank. A hard commitment must fit in this block.</p>
+      <div class="tasks" id="tasks"></div>
+      <div class="actions">
+        <button type="submit">Generate simulated draft</button>
+        <button type="button" class="secondary" id="manual">Plan manually</button>
+        <button type="reset" class="secondary">Reset sample</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div class="results" id="results" hidden>
+        <h3 id="plan-heading" tabindex="-1">Plan preview</h3>
+        <p id="mode"></p>
+        <div id="choices"></div>
+        <div id="summary"></div>
+        <button type="button" id="approve">Approve plan</button>
+        <div id="export" hidden>
+          <label for="approved">Approved plan · copy into your usual tools</label>
+          <textarea id="approved" readonly></textarea>
+          <button type="button" class="secondary" id="select">Select plan text</button>
+        </div>
+      </div>
+    </form>
+    <template id="task-template">
+      <fieldset>
+        <legend></legend>
+        <label>Estimate (minutes)<input class="estimate" type="number" min="1" max="1440" required></label>
+        <label>Deadline (minutes)<input class="deadline" type="number" min="-1440" max="1440" aria-describedby="deadline-help"></label>
+        <label class="check"><input class="hard" type="checkbox"> Hard commitment</label>
+        <label class="check"><input class="uncertain" type="checkbox"> Estimate is uncertain</label>
+      </fieldset>
+    </template>
+  </section>
+</main>
+<footer>
+  <h2>Pilot availability and privacy</h2>
+  <p>A pilot, if it proceeds, will be invite-only. Access dates and pricing are unconfirmed.</p>
+  <p>If invited, use short task aliases and omit client names, contact details, files and confidential work text. Before enrollment, we’ll explain how pilot data would be handled, how long study logs would be kept and, if live AI is used, how the provider would process and retain data.</p>
+</footer>
+<script>
+  const byId = id => document.getElementById(id);
+  const sample = byId('sample');
+  const status = byId('status');
+  const results = byId('results');
+  const summary = byId('summary');
+  const approved = byId('approved');
+  const planChoices = byId('choices');
+  const scenarios = [
+    ['Client revision', 40, 45, true],
+    ['Promised review', 35, 85, true],
+    ['Tomorrow’s draft', 30, null, false]
+  ];
+  const fields = scenarios.map(([name, estimate, deadline, hard]) => {
+    const row = byId('task-template').content.firstElementChild.cloneNode(true);
+    row.querySelector('legend').textContent = name;
+    const estimateField = row.querySelector('.estimate');
+    const deadlineField = row.querySelector('.deadline');
+    const hardField = row.querySelector('.hard');
+    estimateField.defaultValue = estimate;
+    deadlineField.defaultValue = deadline ?? '';
+    hardField.defaultChecked = hard;
+    byId('tasks').append(row);
+    return { name, estimateField, deadlineField, hardField, uncertainField: row.querySelector('.uncertain') };
+  });
+
+  function readTasks() {
+    return fields.map(({ name, estimateField, deadlineField, hardField, uncertainField }) => ({
+      name,
+      duration: estimateField.valueAsNumber,
+      deadline: deadlineField.value === '' ? Infinity : deadlineField.valueAsNumber,
+      hard: hardField.checked,
+      uncertain: uncertainField.checked
+    }));
+  }
+
+  function draft(tasks, budget) {
+    const byDeadline = (a, b) => Math.sign(a.deadline - b.deadline) || 0;
+    const ordered = tasks.filter(task => task.hard).sort(byDeadline);
+    let elapsed = ordered.reduce((total, task) => total + task.duration, 0);
+    for (const task of tasks.filter(task => !task.hard).sort(byDeadline)) {
+      const finish = elapsed + task.duration;
+      if (finish <= Math.min(budget, task.deadline)) {
+        ordered.push(task);
+        elapsed = finish;
+      }
+    }
+    return ordered;
+  }
+
+  function evaluate(tasks, ordered, budget) {
+    const conflicts = [];
+    const lines = [];
+    let elapsed = 0;
+    for (const [index, task] of ordered.entries()) {
+      elapsed += task.duration;
+      const uncertainty = task.uncertain ? ' Estimate is uncertain.' : '';
+      const deadline = task.deadline === Infinity ? '' : ` Deadline: minute ${task.deadline}.`;
+      lines.push(`${index === 0 ? 'Next action' : 'Then'} · ${task.name} (${task.duration} min, finishes at minute ${elapsed}).${deadline}${uncertainty}`);
+      if (elapsed > budget) conflicts.push(`${task.name} finishes after the work block ends.`);
+      if (elapsed > task.deadline && task.deadline >= 0) conflicts.push(`${task.name} finishes after its deadline.`);
+    }
+    for (const task of tasks) {
+      if ((task.hard || ordered.includes(task)) && task.deadline < 0) conflicts.push(`${task.name} is already overdue.`);
+      if (ordered.includes(task)) continue;
+      if (task.hard) {
+        conflicts.push(`${task.name} is a hard commitment and needs a place in the plan.`);
+        continue;
+      }
+      const finish = elapsed + task.duration;
+      let reason = 'left for a later block in this plan';
+      if (finish > budget) reason = 'would exceed the remaining work block at the end of this plan';
+      else if (finish > task.deadline) reason = 'would miss its deadline at the end of this plan';
+      lines.push(`Defer · ${task.name} (${task.duration} min), ${reason}.${task.uncertain ? ' Estimate is uncertain.' : ''}`);
+    }
+    if (!ordered.length) conflicts.push('Choose at least one task for this block.');
+    return { elapsed, lines, conflicts };
+  }
+
+  function clearApproval() {
+    byId('export').hidden = true;
+    approved.value = '';
+  }
+
+  function showPlan(useDraft) {
+    if (!sample.reportValidity()) return;
+    const tasks = readTasks();
+    const budget = byId('budget').valueAsNumber;
+    const ordered = useDraft ? draft(tasks, budget) : [];
+    clearApproval();
+    status.textContent = '';
+    byId('mode').textContent = useDraft
+      ? 'Simulated draft. Hard commitments go first by deadline, followed by flexible tasks that fit. Choose a task for each slot in the order you want to work.'
+      : 'Manual plan. Choose a task for each slot in the order you want to work.';
+    const slots = tasks.map((_, index) => {
+      const label = document.createElement('label');
+      const select = document.createElement('select');
+      select.style.cssText = 'display:block; font:inherit; min-height:2.75rem; max-width:100%; margin-bottom:.6rem';
+      label.append(`Slot ${index + 1} `, select);
+      select.add(new Option('Leave empty', ''));
+      tasks.forEach((task, position) => select.add(new Option(task.name, position)));
+      if (ordered[index]) select.value = tasks.indexOf(ordered[index]);
+      return { label, select };
+    });
+    planChoices.replaceChildren(...slots.map(slot => slot.label));
+
+    function review(announce) {
+      clearApproval();
+      const selected = slots.filter(({ select }) => select.value !== '').map(({ select }) => tasks[Number(select.value)]);
+      const unique = [...new Set(selected)];
+      const plan = evaluate(tasks, unique, budget);
+      if (unique.length !== selected.length) plan.conflicts.unshift('Choose each task only once.');
+      const time = document.createElement('p');
+      time.textContent = `${plan.elapsed} of ${budget} workable minutes planned.`;
+      const list = document.createElement('ul');
+      for (const line of [...plan.lines, ...plan.conflicts]) {
+        const item = document.createElement('li');
+        item.textContent = line;
+        if (plan.conflicts.includes(line)) item.className = 'conflict';
+        list.append(item);
+      }
+      summary.replaceChildren(time, list);
+      const approval = byId('approve');
+      approval.disabled = plan.conflicts.length > 0;
+      approval.onclick = () => {
+        approved.value = [time.textContent, ...plan.lines].join('\n');
+        byId('export').hidden = false;
+        status.textContent = 'Plan approved.';
+        approved.focus();
+      };
+      if (announce) {
+        status.textContent = plan.conflicts.length
+          ? plan.conflicts.join(' ')
+          : 'Plan updated and ready to approve.';
+      }
+    }
+    slots.forEach(({ select }) => select.addEventListener('change', () => review(true)));
+    review(true);
+    results.hidden = false;
+    byId('plan-heading').focus();
+  }
+
+  function clearPlan(message) {
+    results.hidden = true;
+    clearApproval();
+    planChoices.replaceChildren();
+    summary.replaceChildren();
+    byId('approve').onclick = null;
+    status.textContent = message;
+  }
+
+  sample.addEventListener('submit', event => {
+    event.preventDefault();
+    showPlan(true);
+  });
+  byId('manual').addEventListener('click', () => showPlan(false));
+  sample.addEventListener('input', event => {
+    if (event.target.matches('input') && !results.hidden) {
+      clearPlan('Sample values changed. Generate a new draft or plan manually.');
+    }
+  });
+  sample.addEventListener('reset', () => clearPlan('Original sample restored.'));
+  byId('select').addEventListener('click', () => {
+    approved.focus();
+    approved.select();
+    status.textContent = 'Plan text selected. Use your device’s copy command.';
+  });
+  window.addEventListener('pagehide', () => sample.reset());
+  sample.hidden = false;
+</script>
+</body>
+</html>

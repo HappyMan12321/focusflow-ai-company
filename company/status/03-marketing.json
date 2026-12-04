@@ -1,0 +1,11 @@
+{
+  "task": "03-marketing",
+  "status": "complete",
+  "completed_at_utc": "2026-12-04T03:21:13+00:00",
+  "pane": "w1:p4",
+  "tool": "codex",
+  "sha256": {
+    "company/outputs/launch-marketing-plan.md": "8994bf3e1f8ce47fc0b3d45753ac90db065939e4e0634ffd8d189bc7cb6b1fe2",
+    "company/outputs/launch-content.md": "6ea5ce0058f97ae16967daaefc8f2310b95c50f26f963b1a3114835dfa4d3dac"
+  }
+}

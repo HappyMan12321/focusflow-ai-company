@@ -1,0 +1,159 @@
+{
+  "date_pacific": "2026-12-03",
+  "herdr_version": "0.9.5",
+  "workspace": "w1",
+  "team_elapsed_seconds": 2082,
+  "runs": [
+    {
+      "stage": "plan",
+      "role": "coordinator",
+      "pane": "w1:p1",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/checkpoints/01-plan.md",
+      "start_utc": "2026-12-04T03:17:36Z",
+      "finish_utc": "2026-12-04T03:18:16Z",
+      "wall_seconds": 40
+    },
+    {
+      "stage": "research",
+      "role": "researcher",
+      "pane": "w1:p2",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/tasks/01-research.md",
+      "start_utc": "2026-12-04T03:18:21Z",
+      "finish_utc": "2026-12-04T03:19:26Z",
+      "wall_seconds": 65,
+      "completion_receipt": "company/status/01-research.json",
+      "published_utc": "2026-12-04T03:19:20+00:00"
+    },
+    {
+      "stage": "strategy",
+      "role": "strategist",
+      "pane": "w1:p3",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/tasks/02-strategy.md",
+      "start_utc": "2026-12-04T03:19:21Z",
+      "finish_utc": "2026-12-04T03:20:19Z",
+      "wall_seconds": 58,
+      "completion_receipt": "company/status/02-strategy.json",
+      "published_utc": "2026-12-04T03:20:13+00:00"
+    },
+    {
+      "stage": "marketing",
+      "role": "marketer",
+      "pane": "w1:p4",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/tasks/03-marketing.md",
+      "start_utc": "2026-12-04T03:20:14Z",
+      "finish_utc": "2026-12-04T03:21:19Z",
+      "wall_seconds": 65,
+      "completion_receipt": "company/status/03-marketing.json",
+      "published_utc": "2026-12-04T03:21:13+00:00"
+    },
+    {
+      "stage": "build",
+      "role": "builder",
+      "pane": "w1:p5",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/tasks/04-build.md",
+      "start_utc": "2026-12-04T03:21:14Z",
+      "finish_utc": "2026-12-04T03:22:59Z",
+      "wall_seconds": 105,
+      "completion_receipt": "company/status/04-build.json",
+      "published_utc": "2026-12-04T03:22:54+00:00"
+    },
+    {
+      "stage": "commission-review",
+      "role": "coordinator",
+      "pane": "w1:p1",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/checkpoints/02-commission-review.md",
+      "start_utc": "2026-12-04T03:22:57Z",
+      "finish_utc": "2026-12-04T03:23:32Z",
+      "wall_seconds": 35
+    },
+    {
+      "stage": "review",
+      "role": "reviewer",
+      "pane": "w1:p6",
+      "tool": "opencode",
+      "model": "focusflow-local/qwen35-4b",
+      "assignment": "company/tasks/05-review.md",
+      "start_utc": "2026-12-04T03:39:06Z",
+      "finish_utc": "2026-12-04T03:43:16Z",
+      "wall_seconds": 250,
+      "completion_receipt": "company/status/05-review.json",
+      "published_utc": "2026-12-04T03:43:10+00:00"
+    },
+    {
+      "stage": "commission-revision",
+      "role": "coordinator",
+      "pane": "w1:p1",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/checkpoints/03-commission-revision.md",
+      "start_utc": "2026-12-04T03:43:14Z",
+      "finish_utc": "2026-12-04T03:46:24Z",
+      "wall_seconds": 190
+    },
+    {
+      "stage": "revise",
+      "role": "builder",
+      "pane": "w1:p5",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/tasks/06-revision.md",
+      "start_utc": "2026-12-04T03:45:43Z",
+      "finish_utc": "2026-12-04T03:48:10Z",
+      "wall_seconds": 147,
+      "completion_receipt": "company/status/06-revision.json",
+      "published_utc": "2026-12-04T03:47:54+00:00"
+    },
+    {
+      "stage": "recheck",
+      "role": "reviewer",
+      "pane": "w1:p6",
+      "tool": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "assignment": "company/tasks/07-recheck.md",
+      "start_utc": "2026-12-04T03:47:55Z",
+      "finish_utc": "2026-12-04T03:50:26Z",
+      "wall_seconds": 151,
+      "completion_receipt": "company/status/07-recheck.json",
+      "published_utc": "2026-12-04T03:50:17+00:00"
+    },
+    {
+      "stage": "integrate",
+      "role": "coordinator",
+      "pane": "w1:p1",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "assignment": "company/checkpoints/04-integrate.md",
+      "start_utc": "2026-12-04T03:50:48Z",
+      "finish_utc": "2026-12-04T03:52:18Z",
+      "wall_seconds": 90
+    }
+  ],
+  "interrupted_review_attempts": [
+    {
+      "model": "opencode/big-pickle",
+      "pane": "w1:p6",
+      "started_at_utc": "2026-12-04T03:23:25Z",
+      "finished_at_utc": "2026-12-04T03:27:24Z",
+      "exit_status": "130"
+    },
+    {
+      "model": "focusflow-local/qwen35-4b",
+      "pane": "w1:p6",
+      "started_at_utc": "2026-12-04T03:33:03Z",
+      "finished_at_utc": "2026-12-04T03:39:05Z",
+      "exit_status": "130"
+    }
+  ]
+}

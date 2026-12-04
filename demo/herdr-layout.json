@@ -1,0 +1,38 @@
+{
+  "session": "focusflow-studio",
+  "workspace": "w1",
+  "panes": {
+    "builder": "w1:p5",
+    "coordinator": "w1:p1",
+    "marketer": "w1:p4",
+    "researcher": "w1:p2",
+    "reviewer": "w1:p6",
+    "strategist": "w1:p3"
+  },
+  "terminal_evidence": {
+    "builder": {
+      "tab_id": "w1:t5",
+      "terminal_id": "term_661c64e1378765"
+    },
+    "coordinator": {
+      "tab_id": "w1:t1",
+      "terminal_id": "term_661c64d057ec51"
+    },
+    "marketer": {
+      "tab_id": "w1:t4",
+      "terminal_id": "term_661c64e1353424"
+    },
+    "researcher": {
+      "tab_id": "w1:t2",
+      "terminal_id": "term_661c64e12fadc2"
+    },
+    "reviewer": {
+      "tab_id": "w1:t6",
+      "terminal_id": "term_661c64e13a2366"
+    },
+    "strategist": {
+      "tab_id": "w1:t3",
+      "terminal_id": "term_661c64e1328243"
+    }
+  }
+}

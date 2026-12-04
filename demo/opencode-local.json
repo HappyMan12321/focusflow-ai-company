@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "autoupdate": false,
+  "enabled_providers": ["focusflow-local"],
+  "provider": {
+    "focusflow-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "FocusFlow local model",
+      "options": {
+        "baseURL": "http://127.0.0.1:39219/v1"
+      },
+      "models": {
+        "qwen35-4b": {
+          "name": "Qwen3.5 4B",
+          "tool_call": true,
+          "reasoning": false,
+          "limit": { "context": 32768, "output": 4096 }
+        }
+      }
+    }
+  }
+}

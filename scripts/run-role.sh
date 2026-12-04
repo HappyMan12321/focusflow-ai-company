@@ -17,13 +17,13 @@ task=$3
   printf '%s\n' 'Use a run label and an existing repository task or checkpoint.' >&2
   exit 2
 }
-mkdir -p .run
+mkdir -p .run company/tasks company/outputs company/reviews company/final
 log=$(mktemp -d ".run/$label.XXXXXX")
 export FOCUSFLOW_TOOL="$tool"
 model=
 case "$tool" in
   codex) model=${FOCUSFLOW_CODEX_MODEL:-gpt-6.2-sol} ;;
-  opencode) model=${FOCUSFLOW_OPENCODE_MODEL:-opencode/big-pickle} ;;
+  opencode) model=${FOCUSFLOW_OPENCODE_MODEL:-focusflow-local/qwen35-4b} ;;
   *) printf 'Unknown AI tool: %s\n' "$tool" >&2; exit 2 ;;
 esac
 {
@@ -44,6 +44,12 @@ case "$tool" in
       -c 'model_reasoning_effort="low"' --model "$model" --json "$prompt" | tee "$log/events.jsonl"
     ;;
   opencode)
-    "${FOCUSFLOW_OPENCODE_BIN:-opencode}" run --model "$model" --format json "$prompt" | tee "$log/events.jsonl"
+    set -- run --pure --model "$model" --format json --title "FocusFlow $label"
+    prompt="$prompt Use your built-in read and write tools for files. The company/reviews directory already exists. Use Bash for the exact completion command in the task, without combining it with other commands. For a receipt check, run python3 scripts/verify-receipts.py if present. Use demo/prototype-verification.md for browser observations when the file exists and is relevant."
+    if [[ -n "${FOCUSFLOW_OPENCODE_SESSION:-}" ]]; then
+      set -- "$@" --session "$FOCUSFLOW_OPENCODE_SESSION"
+      prompt="$prompt Continue using the files already read in this session. Finish writing the assigned report and publish its receipt."
+    fi
+    "${FOCUSFLOW_OPENCODE_BIN:-opencode}" "$@" "$prompt" | tee "$log/events.jsonl"
     ;;
 esac

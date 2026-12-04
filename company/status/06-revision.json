@@ -1,0 +1,11 @@
+{
+  "task": "06-revision",
+  "status": "complete",
+  "completed_at_utc": "2026-12-04T03:47:54+00:00",
+  "pane": "w1:p5",
+  "tool": "codex",
+  "sha256": {
+    "company/revisions/product-concept.md": "313e69d8214bf1b79ba85b6ff6aabf283303b8962b4aa5c991350ff952069b0c",
+    "company/revisions/06-change-note.md": "66ba73bf165099286c732ba776bed7de94eebf9abde2ed54a8683431e607d2af"
+  }
+}

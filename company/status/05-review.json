@@ -1,0 +1,10 @@
+{
+  "task": "05-review",
+  "status": "complete",
+  "completed_at_utc": "2026-12-04T03:43:10+00:00",
+  "pane": "w1:p6",
+  "tool": "opencode",
+  "sha256": {
+    "company/reviews/quality-review.md": "905ee419b44fed26293f93a1bdf1575305324bd5ac5d658176f3281a25b477e3"
+  }
+}

@@ -18,7 +18,7 @@ task=$3
   exit 2
 }
 mkdir -p .run company/tasks company/outputs company/reviews company/final
-log=$(mktemp -d ".run/$label.XXXXXX")
+log=$(mktemp -d "${FOCUSFLOW_RUN_LOG_ROOT:-.run}/$label.XXXXXX")
 export FOCUSFLOW_TOOL="$tool"
 model=
 case "$tool" in

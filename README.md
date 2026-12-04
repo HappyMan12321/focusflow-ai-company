@@ -35,43 +35,56 @@ Open the prototype locally in a browser to try the simulation. [Desktop preview]
 
 ## Reproduce the Herdr workflow
 
-1. Install [Herdr](https://herdr.dev/tui/docs/install/), a signed-in [Codex CLI](https://learn.chatgpt.com/docs/codex/cli), [OpenCode](https://github.com/anomalyco/opencode), and Python 3.9 or later with Bash and Git. The recorded run used Herdr **0.9.5**, Codex **0.171.0-alpha.13.2** with `gpt-6.2-sol`, and OpenCode **1.19.6**. For the recorded OpenCode major version, the npm package is `opencode-ai@1.19.6`. Set up the [on-device reviewer](demo/on-device-review.md) before starting Herdr. Its configuration selects `focusflow-local/qwen35-4b` and restricts model calls to a local endpoint.
-2. Create a clean checkout of the seed. The seed contains the inputs and workflow scripts. Restore the final reviewer tooling and integration checkpoint to pick up improvements made during this run. The checkout starts without generated briefs, drafts or receipts.
+1. Install [Herdr](https://herdr.dev/tui/docs/install/), a signed-in [Codex CLI](https://learn.chatgpt.com/docs/codex/cli), [OpenCode](https://github.com/anomalyco/opencode), and Python 3.9 or later with Bash and Git on macOS or Linux. The recorded run used Herdr **0.9.5**, Codex **0.171.0-alpha.13.2** with `gpt-6.2-sol`, and OpenCode **1.19.6**. For the recorded OpenCode major version, the npm package is `opencode-ai@1.19.6`. Set up the [on-device reviewer](demo/on-device-review.md) before starting Herdr. Its configuration selects `focusflow-local/qwen35-4b` and restricts model calls to a local endpoint.
+2. Create a clean checkout of the seed. The seed contains the inputs and workflow scripts. Restore the current workflow tooling and integration checkpoint. The checkout starts without generated briefs, drafts or receipts.
 
    ```bash
    git worktree add --detach ../focusflow-replay workflow-seed
    cd ../focusflow-replay
-   git restore --source=main -- opencode.json scripts/run-role.sh scripts/verify-receipts.py company/checkpoints/04-integrate.md
+   git restore --source=main -- opencode.json scripts company/checkpoints/04-integrate.md
    ```
 
 3. Start `herdr --session focusflow-replay` with the environment settings in the [on-device reviewer setup](demo/on-device-review.md). In another terminal at the replay repository root, create the shared workspace and record its terminal IDs.
 
    ```bash
    python3 scripts/herdr-layout.py --session focusflow-replay
-   python3 scripts/dispatch.py plan
+   python3 scripts/dispatch.py preflight-reviewer --wait --timeout 180
+   python3 scripts/dispatch.py plan --wait
    ```
 
-4. Wait for the four task files and for the coordinator run in Herdr to finish. Issue the following dispatches in order. Before each dispatch, wait for the previous role to finish and its required marker to appear. `dispatch.py` reports missing prerequisites. The coordinator publishes task 05 at the review checkpoint and tasks 06–07 at the revision checkpoint.
+4. Dispatch the stages in order. Each command waits for its result. Resolve a failure before starting the next command. The coordinator publishes task 05 at the review checkpoint and tasks 06–07 at the revision checkpoint.
 
    ```bash
-   python3 scripts/dispatch.py research
-   python3 scripts/dispatch.py strategy
-   python3 scripts/dispatch.py marketing
-   python3 scripts/dispatch.py build
-   python3 scripts/dispatch.py commission-review
-   python3 scripts/dispatch.py review
-   python3 scripts/dispatch.py commission-revision
+   python3 scripts/dispatch.py research --wait
+   python3 scripts/dispatch.py strategy --wait
+   python3 scripts/dispatch.py marketing --wait
+   python3 scripts/dispatch.py build --wait
+   python3 scripts/dispatch.py commission-review --wait
+   python3 scripts/dispatch.py review --wait
+   python3 scripts/dispatch.py commission-revision --wait
    ```
 
 5. Read the review and task 06. Use the role named there for the revision, then request independent recheck and integration. The recorded run assigned the revision to the Builder.
 
    ```bash
-   python3 scripts/dispatch.py revise --role builder
-   python3 scripts/dispatch.py recheck
-   python3 scripts/dispatch.py integrate
+   python3 scripts/dispatch.py revise --role builder --wait
+   python3 scripts/dispatch.py recheck --wait
+   python3 scripts/dispatch.py integrate --wait
    ```
 
-Inspect each terminal in Herdr and its raw local log in `.run/`. The team uses task files as its communication channel. If an invocation fails before publication, read its terminal and log, correct the blocker, and dispatch the same incomplete stage again from an idle pane. Use `python3 scripts/verify-receipts.py` to validate published receipt hashes after a stage. AI outputs can vary on replay. See the [Herdr CLI reference](https://herdr.dev/tui/docs/cli-reference/) for inspection commands.
+### Inspect or resume a stage
+
+The reviewer preflight runs the configured OpenCode model in the reviewer terminal against a disposable, synthetic assignment. It verifies that the model can read the fixture, write a report, and publish a matching receipt. Run it again after changing the reviewer model or its permissions.
+
+Each dispatch records an attempt under `.run/stages/` with its terminal, status, deadline and logs. The default deadline is 600 seconds from when the pane starts the stage. Use `--timeout` to set a different stage deadline. With `--wait`, the dispatcher exits unsuccessfully if a stage times out, the agent exits unsuccessfully, or the expected output or receipt is missing. The pane runner terminates a timed-out agent's process group.
+
+```bash
+python3 scripts/dispatch.py review --status
+python3 scripts/dispatch.py review --retry --wait
+python3 scripts/verify-receipts.py
+```
+
+Inspect the status and its log, fix the cause, and retry the incomplete stage from an idle pane. Supply the original `--role` when retrying `revise`. Each retry keeps previous attempt records and logs. Inspect any partial artifacts before retrying. Published receipts protect completed assignments from reruns. If the agent published its receipt and then exited unsuccessfully, verify the receipt and inspect the recorded exit before continuing. [Herdr CLI reference](https://herdr.dev/tui/docs/cli-reference/)
 
 ## Baseline, findings, and limitations
 

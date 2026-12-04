@@ -23,10 +23,16 @@ Continue the [main replay steps](../README.md#reproduce-the-herdr-workflow). If 
 
 ## Match the recorded recheck model
 
-The first completed review used the local provider. The recheck used the hosted DeepSeek V4.1 Flash model through OpenCode after the founder authorized use of the relevant project files. The local configuration can run both passes. To match the recorded recheck, run the following directly in the Reviewer tab after the revision receipt exists, if the founder has approved using the relevant project files with that hosted provider.
+The first completed review used the local provider. The recheck used the hosted DeepSeek V4.1 Flash model through OpenCode after the founder authorized use of the relevant project files. The local configuration can run both passes. To match the recorded recheck, select the hosted model in the Reviewer tab if the founder has approved using the relevant project files with that provider.
 
 ```bash
-env -u OPENCODE_CONFIG -u OPENCODE_DISABLE_MODELS_FETCH \
-  FOCUSFLOW_OPENCODE_MODEL=opencode/deepseek-v4.1-flash-free \
-  bash scripts/run-role.sh opencode recheck company/tasks/07-recheck.md
+unset OPENCODE_CONFIG OPENCODE_DISABLE_MODELS_FETCH
+export FOCUSFLOW_OPENCODE_MODEL=opencode/deepseek-v4.1-flash-free
+```
+
+From the workflow control terminal, run the reviewer preflight again and then dispatch the recheck.
+
+```bash
+python3 scripts/dispatch.py preflight-reviewer --wait --timeout 180
+python3 scripts/dispatch.py recheck --wait
 ```

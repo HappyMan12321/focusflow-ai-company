@@ -1,0 +1,3 @@
+# Coordinator checkpoint · Commission review
+
+Read `company/coordinator-instructions.md`, the founder request, `demo/task-protocol.md`, reviewer role instructions, and all four complete receipts with their artifact files. Create `company/tasks/05-review.md`, naming each draft by path, the deliverable `company/reviews/quality-review.md`, and `company/status/05-review.json`. Require an independent critical review with evidence, severity, concrete revision, and readiness verdict. Check the technical demo against the campaign and verify that research qualifiers carry into claims. Do not prescribe, invent or conceal a defect. Update `company/workflow-status.md` to record the initial draft completions and review queue. Do not perform the review.

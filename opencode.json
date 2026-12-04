@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "external_directory": "deny",
+    "bash": {
+      "*": "deny",
+      "python3 scripts/mark-complete.py *": "allow"
+    },
+    "webfetch": "deny",
+    "websearch": "deny",
+    "edit": {
+      "*": "deny",
+      "company/reviews/*.md": "allow"
+    },
+    "task": "deny"
+  }
+}
